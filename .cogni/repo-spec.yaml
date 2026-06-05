@@ -10,11 +10,27 @@ scope_id: "6de73af4-fe7a-5062-8278-b493f69b4981"
 scope_key: "default"
 
 cogni_dao:
-  dao_contract: "0x8c16d311a9bd69a3691928e4355da29c5289a6f6"
-  plugin_contract: "0x7062d517b536ced70471f6478270844e7e925267"
-  signal_contract: "0x19243503b3b4488137f4c468c6afdf18a9e2256d"
   chain_id: "8453"
 
 # Payment rails — activate with: pnpm node:activate-payments
 payments:
   status: pending_activation
+
+# Born-reviewable default gates (BORN_REVIEWABLE). No `nodes:` registry → the operator's
+# review path resolves this minted repo as a single-node fork and runs these gates against
+# the repo-root `.cogni/rules/` shipped by the node-template. Tune per node post-mint.
+gates:
+  - type: review-limits
+    id: review_limits
+    with:
+      max_changed_files: 50
+      max_total_diff_kb: 1500
+  - type: ai-rule
+    with:
+      rule_file: pr-syntropy-coherence.yaml
+  - type: ai-rule
+    with:
+      rule_file: patterns-and-docs.yaml
+  - type: ai-rule
+    with:
+      rule_file: repo-goal-alignment.yaml
